@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import "./ProjectDetails.css";
+import "./projectDetails.css";
 
 const projectList = [
   {
