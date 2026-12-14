@@ -1,0 +1,258 @@
+
+.project-details-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #100b20, #1d1235, #100b20);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.details-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 8%;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.details-logo {
+  color: #c4a1ff;
+  font-size: 23px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.details-back {
+  color: #ddd0f5;
+  text-decoration: none;
+}
+
+.details-container {
+  max-width: 850px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+
+.details-card {
+  padding: 40px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: detailsAppear 0.5s ease;
+}
+
+.details-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.details-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #38235b;
+  color: #d7baff;
+  font-size: 30px;
+}
+
+.details-time {
+  color: #b9a9d1;
+  font-size: 13px;
+}
+
+.details-category {
+  margin-top: 28px;
+  color: #bd91ff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.details-card h1 {
+  margin: 12px 0;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.details-description {
+  color: #c9c0d8;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.details-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+  margin: 30px 0;
+}
+
+.details-card h2 {
+  margin: 25px 0 15px;
+  font-size: 20px;
+}
+
+/* Project Information */
+.details-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 25px 0 30px;
+}
+
+.info-box {
+  background: rgba(139, 92, 246, 0.09);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-5px);
+  background: rgba(139, 92, 246, 0.18);
+  border-color: #a78bfa;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+.info-box span {
+  color: #b9afd3;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.info-box strong {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Skills */
+.details-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.details-skills span {
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: #38235b;
+  color: #decaff;
+  font-size: 13px;
+}
+
+/* Requirements */
+.requirements-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 30px;
+}
+
+.requirements-list li {
+  margin: 14px 0;
+  padding: 10px 0;
+  color: #ddd6f5;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Project Budget */
+.details-budget {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.details-budget p {
+  color: #b9a9d1;
+  font-size: 12px;
+}
+
+.details-budget h2 {
+  margin: 8px 0 0;
+  color: #d0aaff;
+  font-size: 28px;
+}
+
+.details-budget small {
+  display: block;
+  color: #c4b5fd;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.apply-project-btn {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a66aff, #7441d8);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+.apply-project-btn:hover {
+  transform: translateY(-3px);
+}
+
+.project-not-found {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 20px;
+  background: #100b20;
+  color: white;
+}
+
+.project-not-found a {
+  color: #c4a1ff;
+}
+
+/* Animation */
+@keyframes detailsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .details-card {
+    padding: 24px;
+  }
+
+  .details-budget {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .details-navbar {
+    padding: 20px;
+  }
+
+  .details-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-box {
+    padding: 16px;
+  }
+
+  .info-box strong {
+    font-size: 16px;
+  }
+}

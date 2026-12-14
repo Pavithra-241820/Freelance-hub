@@ -1,0 +1,405 @@
+
+/* ==============================
+   FREELANCEHUB DASHBOARD
+   Complete Attractive CSS
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dashboard {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #10091f, #1c1235, #28164a);
+  color: #ffffff;
+  font-family: "Poppins", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAVIGATION BAR */
+
+.dashboard-nav {
+  width: 100%;
+  min-height: 85px;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(20, 12, 39, 0.97);
+  border-bottom: 2px solid #7045a8;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-size: 29px;
+  font-weight: 900;
+  color: #d6baff;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.brand:hover {
+  transform: scale(1.06);
+  text-shadow: 0 0 15px #b58aff;
+}
+
+/* MENU TABS */
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  position: relative;
+  padding: 12px 19px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-tab:hover {
+  background: #7544c8;
+  border-color: #c6a2ff;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px #9665ed66;
+}
+
+.nav-tab:active {
+  animation: menuShake 0.35s ease;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #7544d5, #a45de5);
+  border-color: #c6a2ff;
+  color: white;
+  box-shadow: 0 0 18px #9665ed66;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a04477, #d14f91);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 5px 20px #d14f9166;
+}
+
+/* SHAKE ANIMATION */
+
+@keyframes menuShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* MAIN CONTENT */
+
+.dashboard-content {
+  width: 100%;
+  padding: 85px 8%;
+  animation: slideUp 0.8s ease;
+}
+
+.welcome-label {
+  color: #c5a4ff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.dashboard-content h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.dashboard-content h1 span {
+  color: #c5a4ff;
+  text-shadow: 0 0 18px #a45de555;
+}
+
+.dashboard-subtitle {
+  color: #c6bdd8;
+  font-size: 18px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+/* DASHBOARD CARD */
+
+.dashboard-card {
+  margin-top: 55px;
+  padding: 45px;
+  max-width: 700px;
+  min-height: 280px;
+  background: linear-gradient(145deg, #352052, #211532);
+  border: 2px solid #7653a7;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+  transition: all 0.35s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-9px);
+  border-color: #c5a4ff;
+  box-shadow: 0 20px 45px #8b5cf644;
+}
+
+.card-icon {
+  font-size: 55px;
+  margin-bottom: 18px;
+  animation: floatIcon 2.5s ease-in-out infinite;
+}
+
+.dashboard-card h2 {
+  color: #e3d3ff;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.dashboard-card p {
+  color: #c9c0d9;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* EXPLORE / POST BUTTON */
+
+.primary-btn {
+  margin-top: 25px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #7544d5, #a45de5);
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px #a45de577;
+}
+
+.primary-btn:active {
+  animation: menuShake 0.35s ease;
+}
+
+/* WELCOME SUCCESS POPUP */
+
+.welcome-toast {
+  position: fixed;
+  top: 105px;
+  right: 25px;
+  z-index: 200;
+  max-width: calc(100% - 40px);
+  padding: 18px 23px;
+  background: linear-gradient(135deg, #48276e, #7041a2);
+  border: 2px solid #c5a4ff;
+  border-radius: 13px;
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 8px 30px #0007;
+  animation: popupAppear 0.5s ease;
+}
+
+.welcome-toast button {
+  margin-left: 15px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* THANK YOU / LOGOUT SCREEN */
+
+.goodbye-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 7, 25, 0.96);
+  animation: popupAppear 0.4s ease;
+}
+
+.goodbye-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 50px 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #392252, #20142f);
+  border: 2px solid #b58aff;
+  border-radius: 25px;
+  box-shadow: 0 0 45px #a45de555;
+  animation: cardZoom 0.6s ease;
+}
+
+.goodbye-card h1 {
+  color: #d6baff;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.goodbye-card p {
+  color: #eee5ff;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* GENERAL ANIMATIONS */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .dashboard-nav {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .nav-menu {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-tab,
+  .logout-btn {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .dashboard-content {
+    padding: 50px 6%;
+  }
+
+  .dashboard-card {
+    padding: 28px;
+  }
+
+  .dashboard-card h2 {
+    font-size: 23px;
+  }
+
+  .welcome-toast {
+    top: 15px;
+    right: 10px;
+    left: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-menu {
+    gap: 5px;
+  }
+
+  .nav-tab,
+  .logout-btn {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .dashboard-content h1 {
+    font-size: 30px;
+  }
+
+  .goodbye-card h1 {
+    font-size: 28px;
+  }
+}
