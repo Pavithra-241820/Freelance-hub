@@ -27,7 +27,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        "https://freelance-hub-czig.onrender.com/api/auth/register",
         {
           method: "POST",
           headers: {

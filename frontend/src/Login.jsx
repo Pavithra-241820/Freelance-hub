@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./login.css";
+
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,7 +19,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        "https://freelance-hub-czig.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -49,9 +50,16 @@ function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
-        <Link to="/" className="login-brand">✦ FreelanceHub</Link>
+        <Link to="/" className="login-brand">
+          ✦ FreelanceHub
+        </Link>
+
         <p className="login-tag">WELCOME BACK</p>
-        <h1>Good to see you <span>again.</span></h1>
+
+        <h1>
+          Good to see you <span>again.</span>
+        </h1>
+
         <p className="login-subtitle">
           Log in to continue your freelance journey.
         </p>
@@ -87,7 +95,9 @@ function Login() {
           <Link to="/register"> Create account</Link>
         </p>
 
-        <Link to="/" className="back-home">← Back to home</Link>
+        <Link to="/" className="back-home">
+          ← Back to home
+        </Link>
       </div>
     </div>
   );
