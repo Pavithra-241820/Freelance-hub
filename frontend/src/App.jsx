@@ -1,6 +1,12 @@
 
 import React from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Link,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
 
 import ProjectDetails from "./ProjectDetails";
 import Login from "./Login";
@@ -9,7 +15,26 @@ import Dashboard from "./Dashboard";
 
 import "./App.css";
 
+// HOME PAGE
 function Home() {
+  const navigate = useNavigate();
+
+  let user = null;
+
+  try {
+    user = JSON.parse(sessionStorage.getItem("user") || "null");
+  } catch {
+    user = null;
+  }
+
+  // LOGOUT
+  const handleLogout = () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    navigate("/login", { replace: true });
+  };
+
+  // CATEGORIES
   const categories = [
     { icon: "⌘", name: "Web Development", count: "120+ Projects" },
     { icon: "✳", name: "UI/UX Design", count: "85+ Projects" },
@@ -19,6 +44,7 @@ function Home() {
     { icon: "💻", name: "Frontend Development", count: "70+ Projects" },
   ];
 
+  // SIX PROJECTS
   const projects = [
     {
       id: 1,
@@ -99,13 +125,31 @@ function Home() {
         </nav>
 
         <div className="home-nav-actions">
-          <Link to="/login" className="nav-login">
-            Log In
-          </Link>
+          {user ? (
+            <>
+              <span className="nav-login">
+                Hi, {user.name || "User"} 👋
+              </span>
 
-          <Link to="/register" className="nav-register">
-            Get Started ↗
-          </Link>
+              <button
+                type="button"
+                className="nav-register"
+                onClick={handleLogout}
+              >
+                Logout ↗
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-login">
+                Log In
+              </Link>
+
+              <Link to="/register" className="nav-register">
+                Get Started ↗
+              </Link>
+            </>
+          )}
         </div>
       </header>
 
@@ -257,7 +301,6 @@ function Home() {
 
       {/* PROJECTS */}
       <section className="projects-section" id="projects">
-
         <div className="projects-heading">
           <div>
             <p>YOUR NEXT BIG OPPORTUNITY</p>
@@ -277,10 +320,8 @@ function Home() {
         </div>
 
         <div className="project-grid">
-
           {projects.map((project) => (
             <article className="project-card" key={project.id}>
-
               <div className="project-top">
                 <span className="project-icon">
                   {project.icon}
@@ -316,16 +357,14 @@ function Home() {
                 </div>
 
                 <Link
-                  to={`/project/${project.id}`}
+                  to={"/project/" + project.id}
                   className="project-view"
                 >
                   View Project ↗
                 </Link>
               </div>
-
             </article>
           ))}
-
         </div>
       </section>
 
@@ -378,14 +417,62 @@ function Home() {
   );
 }
 
+// LOGIN FIRST, HOME AFTER LOGIN
+function EntryRoute() {
+  const token = sessionStorage.getItem("token");
+  const user = sessionStorage.getItem("user");
+
+  if (token && user) {
+    return <Home />;
+  }
+
+  return <Login />;
+}
+
+// PROTECT PRIVATE PAGES
+function ProtectedRoute({ children }) {
+  const token = sessionStorage.getItem("token");
+  const user = sessionStorage.getItem("user");
+
+  if (!token || !user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+// APP ROUTES
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<EntryRoute />} />
+
       <Route path="/login" element={<Login />} />
+
       <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/project/:id" element={<ProjectDetails />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/project/:id"
+        element={
+          <ProtectedRoute>
+            <ProjectDetails />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
     </Routes>
   );
 }
