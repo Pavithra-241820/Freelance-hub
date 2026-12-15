@@ -25,7 +25,10 @@ function Login() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify({
+            email,
+            password,
+          }),
         }
       );
 
@@ -35,37 +38,50 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
+      // CHECK LOGIN RESPONSE
+      console.log("Login response fields:", Object.keys(data));
+
+      if (!data.token || !data.user) {
+        throw new Error(
+          "Login response is missing token or user details."
+        );
+      }
+
+      // SAVE LOGIN DETAILS
       sessionStorage.setItem("token", data.token);
       sessionStorage.setItem("user", JSON.stringify(data.user));
 
-      setMessage("Login successful!");
-      navigate("/");
+      console.log("Login successful");
+      console.log("User details:", data.user);
+
+      // REDIRECT TO HOMEPAGE
+      navigate("/", { replace: true });
+
     } catch (error) {
-      setMessage(error.message || "Unable to connect to server.");
+      console.error("Login error:", error);
+
+      setMessage(
+        error.message || "Unable to connect to the server."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="login-page">
+    <div className="login-container">
       <div className="login-card">
-        <Link to="/" className="login-brand">
-          ✦ FreelanceHub
-        </Link>
 
-        <p className="login-tag">WELCOME BACK</p>
+        <h1>✦ FreelanceHub</h1>
 
-        <h1>
-          Good to see you <span>again.</span>
-        </h1>
+        <h2>Welcome Back!</h2>
 
-        <p className="login-subtitle">
-          Log in to continue your freelance journey.
-        </p>
+        <p>Log in to continue your journey.</p>
 
         <form onSubmit={handleSubmit}>
+
           <label>Email Address</label>
+
           <input
             type="email"
             placeholder="Enter your email"
@@ -75,6 +91,7 @@ function Login() {
           />
 
           <label>Password</label>
+
           <input
             type="password"
             placeholder="Enter your password"
@@ -83,21 +100,27 @@ function Login() {
             required
           />
 
-          {message && <p role="status">{message}</p>}
+          {message && (
+            <p className="login-message">
+              {message}
+            </p>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Log In →"}
           </button>
+
         </form>
 
-        <p className="login-register">
-          Don't have an account?
-          <Link to="/register"> Create account</Link>
+        <p>
+          Don't have an account?{" "}
+          <Link to="/register">Create Account</Link>
         </p>
 
         <Link to="/" className="back-home">
           ← Back to home
         </Link>
+
       </div>
     </div>
   );
